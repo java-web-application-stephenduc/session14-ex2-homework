@@ -1,0 +1,12 @@
+Phần 1 - Phân tích
+
+1) Vì sao không có Transaction thì order vẫn bị set CANCELLED nếu bước hoàn kho lỗi
+- Thay đổi trạng thái order được ghi/flush ngay khi cập nhật entity.
+- Lỗi xảy ra ở bước hoàn kho (ví dụ productId null) không rollback nên trạng thái CANCELLED vẫn tồn tại.
+- Kết quả: order đã bị hủy nhưng kho không được cộng lại.
+
+2) Thiệt hại cho kho hàng
+- Tồn kho thực tế bị thiếu so với hệ thống.
+- Đơn hàng bị hủy nhưng hàng không được hoàn về kho -> mất hàng ảo.
+- Sai lệch báo cáo tồn kho, có thể dẫn đến hết hàng giả tạo.
+
